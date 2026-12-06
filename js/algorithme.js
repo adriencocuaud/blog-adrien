@@ -194,8 +194,8 @@
         var AUF_PAUSE = 100;      // entre la rotation AUF et l'algo
         var AUF_FALLBACK = 600;   // durée de rotation AUF supposée si illisible
         var AUF_MOVES = ['U', 'U2', "U'", "U2'"];
-        // Face du dessus : blanc (orange devant) ou jaune (bleu devant)
-        var TOP_SETUPS = { blanc: "y'", jaune: 'x2' };
+        // Orientation fixe : jaune dessus, orange devant
+        var CUBE_SETUP = "x2 y'";
 
         var card = document.getElementById('training-card');
         if (!card) return;
@@ -206,14 +206,12 @@
         var optionsBtn = document.getElementById('training-options-btn');
         var casesBar = document.getElementById('training-cases');
         var timerValueEl = document.getElementById('training-timer-value');
-        var topColorBtn = document.getElementById('training-top-color');
         var backViewBtn = document.getElementById('training-back-view');
         var aufBtn = document.getElementById('training-auf');
 
         // --- Réglages persistés ---
         var storedDelay = parseInt(store.get('trainingRevealDelay'), 10);
         var revealDelay = storedDelay >= DELAY_MIN && storedDelay <= DELAY_MAX ? storedDelay : 4000;
-        var topColor = TOP_SETUPS[store.get('trainingTopColor')] ? store.get('trainingTopColor') : 'blanc';
         var backView = store.get('trainingBackView') === '1';
         // AUF actif = cas posé tel quel ; inactif = un U aléatoire précède l'algo
         var auf = store.get('trainingAuf') !== '0';
@@ -278,6 +276,7 @@
         var settingsChanged = false; // appliqué à la fermeture du panneau d'options
         var revealTimer = null;
         var cancelAnim = null;
+        var paused = false; // clic : réponse affichée jusqu'au clic suivant
 
         function cancelPending() {
             clearTimeout(revealTimer);
@@ -311,7 +310,7 @@
         // Ancre en fin d'algo : le cube affiche l'état AVANT résolution
         function showCase() {
             if (!current) return;
-            setPlayer(TOP_SETUPS[topColor], (currentAuf ? currentAuf + ' ' : '') + algoText(current.formula));
+            setPlayer(CUBE_SETUP, (currentAuf ? currentAuf + ' ' : '') + algoText(current.formula));
             rewind(player);
         }
 
@@ -325,7 +324,7 @@
         // affiché, via l'algo inversé en setup), AUF_PAUSE, puis l'algo.
         function reveal() {
             card.classList.add('revealed');
-            var base = TOP_SETUPS[topColor];
+            var base = CUBE_SETUP;
             var algo = algoText(current.formula);
             function playAlgo() {
                 play(base, algo);
@@ -339,6 +338,7 @@
         // (Re)lance l'inspection du cas courant : barre de progression + reveal différé
         function inspect() {
             cancelPending();
+            paused = false;
             card.classList.remove('revealed');
             progressBar.classList.remove('running');
             void progressBar.offsetWidth; // rejoue l'animation CSS depuis le début
@@ -351,6 +351,7 @@
         // Cas suivant ; cycle épuisé = message de fin, un clic relance un cycle
         function newRound() {
             cancelPending();
+            paused = false;
             if (finished) resetDraw();
             current = sequence.shift() || null;
             finished = !current;
@@ -469,7 +470,6 @@
         }
 
         function applyView() {
-            topColorBtn.textContent = topColor === 'blanc' ? 'Blanc' : 'Jaune';
             player.setAttribute('hint-facelets', backView ? 'floating' : 'none');
             setPressed(backViewBtn, backView);
             setPressed(aufBtn, auf);
@@ -477,12 +477,6 @@
 
         document.getElementById('training-timer-minus').addEventListener('click', function () { adjustDelay(-DELAY_STEP); });
         document.getElementById('training-timer-plus').addEventListener('click', function () { adjustDelay(DELAY_STEP); });
-        topColorBtn.addEventListener('click', function () {
-            topColor = topColor === 'blanc' ? 'jaune' : 'blanc';
-            store.set('trainingTopColor', topColor);
-            applyView();
-            showCase(); // réoriente le cas affiché sans toucher au cycle
-        });
         backViewBtn.addEventListener('click', function () {
             backView = !backView;
             store.set('trainingBackView', backView ? '1' : '0');
@@ -496,15 +490,25 @@
         });
 
         // --- Tirage d'un nouveau cas : clic ou Entrée/Espace sur la carte ---
+        // 1er clic = pause : réponse affichée, cube figé sur le cas (algo non joué) ; 2e = cas suivant
+        function onCardActivate() {
+            if (finished || paused || !current) return newRound();
+            paused = true;
+            cancelPending();
+            progressBar.classList.remove('running');
+            card.classList.add('revealed');
+            showCase();
+        }
+
         card.addEventListener('click', function (event) {
             if (card.classList.contains('options-open') || event.target.closest('button')) return;
-            newRound();
+            onCardActivate();
         });
         card.addEventListener('keydown', function (event) {
             if (event.target !== card || card.classList.contains('options-open')) return;
             if (event.key !== 'Enter' && event.key !== ' ') return;
             event.preventDefault();
-            newRound();
+            onCardActivate();
         });
 
         onGroupChange = function () {

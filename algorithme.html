@@ -69,7 +69,6 @@
                     <div class="training-option-block">
                         <p class="training-option-label">Vue</p>
                         <div class="training-option-choices" role="group" aria-label="Options d'affichage du cube">
-                            <button type="button" class="training-pill" id="training-top-color" aria-label="Couleur de la face du dessus">Blanc</button>
                             <button type="button" class="training-pill" id="training-back-view" aria-pressed="false">4 côtés</button>
                             <button type="button" class="training-pill active" id="training-auf" aria-pressed="true">Orienté</button>
                         </div>
@@ -115,7 +114,7 @@
                     </div>
                 </article>
 
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-23.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">23 <em>Phares</em></p>
@@ -168,7 +167,7 @@
 
             <h2 class="group-title">Forme en T</h2>
             <div class="algo-grid" data-case-label="T">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-33.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">33 <em>Lacets</em></p>
@@ -201,7 +200,7 @@
                     </div>
                 </article>
 
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-6.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">6 <em>Carré Droit</em></p>
@@ -214,7 +213,7 @@
 
             <h2 class="group-title">Forme en C</h2>
             <div class="algo-grid" data-case-label="C">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-34.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">34 <em>Ville</em></p>
@@ -237,12 +236,12 @@
 
             <h2 class="group-title">Forme en W</h2>
             <div class="algo-grid" data-case-label="W">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-36.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">36 <em>Wario</em></p>
                         <p class="algo-formula">
-                            <span class="trig-paren">(R' U' R U')</span> <span class="trig-paren">(R' U R U)</span> l U' R' U x
+                            <span class="trig-paren">(L' U' L U')</span> <span class="trig-paren">(L' U L U)</span> <span class="trig-sledge">(L F' L' F)</span>
                         </p>
                     </div>
                 </article>
@@ -270,7 +269,7 @@
                     </div>
                 </article>
 
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-28.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">28 <em>Furtif</em></p>
@@ -303,7 +302,7 @@
                     </div>
                 </article>
 
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-32.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">32 <em>Chaise Droit</em></p>
@@ -336,7 +335,7 @@
 
             <h2 class="group-title">Forme en Ligne</h2>
             <div class="algo-grid" data-case-label="I">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-51.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">51 <em>Capsule</em></p>
@@ -349,9 +348,9 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-52.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">52 <em>Rice Cooker</em></p>
+                        <p class="algo-name">52 <em>Casserole</em></p>
                         <p class="algo-formula">
-                            <span class="trig-paren">(R U R' U)</span> R d' R U' R' F'
+                            R' <span class="trig-paren">(F' U' F U')</span> <span class="trig-paren">(R U R' U)</span> R
                         </p>
                     </div>
                 </article>
@@ -361,7 +360,8 @@
                     <div class="algo-content">
                         <p class="algo-name">55 <em>Autoroute</em></p>
                         <p class="algo-formula">
-                            y <span class="trig-sledge">(R' F R U)</span> <span class="trig-paren">(R U' R2' F')</span> R2 U' R' <span class="trig-paren">(U R U R')</span>
+                            <span class="trig-paren">(r U2 R' U')</span> M <span class="trig-sexy">(R U R' U')</span> <span class="trig-paren">(r U' r')</span>
+                            <!-- <span class="trig-hedge">(F R' F' R)</span> <span class="trig-paren">(U R U' R2 F2)</span> <span class="trig-paren">(r U r' F R)</span> -->
                         </p>
                     </div>
                 </article>
@@ -371,7 +371,7 @@
                     <div class="algo-content">
                         <p class="algo-name">56 <em>Lampadaires</em></p>
                         <p class="algo-formula">
-                            F <span class="trig-sexy">(R U R' U')</span> R F' <span class="trig-sexy">(r U R' U')</span> r'
+                            <span class="trig-paren">(r U r')</span> <span class="trig-paren">(U R U' R')</span><sup>2</sup> <span class="trig-paren">(r U' r')</span>
                         </p>
                     </div>
                 </article>
@@ -379,12 +379,12 @@
 
             <h2 class="group-title">Forme en flèche</h2>
             <div class="algo-grid" data-case-label="➜">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-9.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">9 <em>Cerf-volant D</em></p>
+                        <p class="algo-name">9 <em>Flèche Droite</em></p>
                         <p class="algo-formula">
-                            <span class="trig-sexy">(R U R' U')</span> R' F <span class="trig-paren">(R2 U R' U')</span> F'
+                            <span class="trig-sexy">(R U R' U')</span> <span class="trig-paren">(R' F R)</span> <span class="trig-sexy">(R U R' U')</span> F'
                         </p>
                     </div>
                 </article>
@@ -392,9 +392,9 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-10.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">10 <em>Cerf-volant G</em></p>
+                        <p class="algo-name">10 <em>Flèche Gauche</em></p>
                         <p class="algo-formula">
-                            <span class="trig-paren">(R U R' U)</span> <span class="trig-sledge">(R' F R F')</span> <span class="trig-paren">(R U2' R')</span>
+                            <span class="trig-sexy">(L' U' L U)</span> <span class="trig-paren">(L F' L')</span> <span class="trig-sexy">(L' U' L U)</span> F
                         </p>
                     </div>
                 </article>
@@ -402,9 +402,9 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-35.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">35 <em>Fish Salad</em></p>
+                        <p class="algo-name">35 <em>Cerf-volant</em></p>
                         <p class="algo-formula">
-                            <span class="trig-paren">(R U2 R')</span> <span class="trig-sledge">(R' F R F')</span> <span class="trig-paren">(R U2 R')</span>
+                            R' U' <span class="trig-hedge">(F R' F' R2)</span> <span class="trig-paren">(U' R' U2 R)</span>
                         </p>
                     </div>
                 </article>
@@ -412,7 +412,7 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-37.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">37 <em>Mounted Fish</em></p>
+                        <p class="algo-name">37 <em>Guèpe</em></p>
                         <p class="algo-formula">
                             <span class="trig-hedge">(F R' F' R)</span> <span class="trig-paren">(U R U' R')</span>
                         </p>
@@ -422,12 +422,12 @@
 
             <h2 class="group-title">Forme en L</h2>
             <div class="algo-grid" data-case-label="L">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-13.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">13 <em>Pistolet D</em></p>
+                        <p class="algo-name">13 <em>Pistolet Droit</em></p>
                         <p class="algo-formula">
-                            F <span class="trig-paren">(U R U' R2)</span> F' <span class="trig-paren">(R U R U')</span> R'
+                            F U <span class="trig-paren">(R U2 R' U')</span> <span class="trig-paren">(R U R' F')</span>
                         </p>
                     </div>
                 </article>
@@ -435,9 +435,9 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-14.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">14 <em>Pistolet G</em></p>
+                        <p class="algo-name">14 <em>Pistolet Gauche</em></p>
                         <p class="algo-formula">
-                            <span class="trig-sledge">(R' F R)</span> U <span class="trig-paren">(R' F' R)</span> y' <span class="trig-paren">(R U' R')</span>
+                            F' U' <span class="trig-paren">(L' U2 L U)</span> <span class="trig-paren">(L' U' L F)</span>
                         </p>
                     </div>
                 </article>
@@ -445,9 +445,9 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-15.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">15 <em>Raclette D</em></p>
+                        <p class="algo-name">15 <em>Ailette Gauche</em></p>
                         <p class="algo-formula">
-                            <span class="trig-paren">(r' U' r)</span> <span class="trig-paren">(R' U' R U)</span> <span class="trig-paren">(r' U r)</span>
+                            U2 <span class="trig-paren">(l' U' l)</span> <span class="trig-paren">(L' U' L U)</span> <span class="trig-paren">(l' U l)</span>
                         </p>
                     </div>
                 </article>
@@ -455,9 +455,32 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-16.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">16 <em>Raclette G</em></p>
+                        <p class="algo-name">16 <em>Ailette Droite</em></p>
                         <p class="algo-formula">
-                            <span class="trig-paren">(r U r')</span> <span class="trig-sexy">(R U R' U')</span> <span class="trig-paren">(r U' r')</span>
+                            U2 <span class="trig-paren">(r U r')</span> <span class="trig-sexy">(R U R' U')</span> <span class="trig-paren">(r U' r')</span>
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <h2 class="group-title">Forme en Z</h2>
+            <div class="algo-grid" data-case-label="Z">
+                <article class="algo-card">
+                    <img src="images/algorithme/OLL-39.png" class="algo-img">
+                    <div class="algo-content">
+                        <p class="algo-name">39 <em>Montée</em></p>
+                        <p class="algo-formula">
+                            L F' <span class="trig-sexy">(L' U' L U)</span> F U' L'
+                        </p>
+                    </div>
+                </article>
+
+                <article class="algo-card">
+                    <img src="images/algorithme/OLL-40.png" class="algo-img">
+                    <div class="algo-content">
+                        <p class="algo-name">40 <em>Descente</em></p>
+                        <p class="algo-formula">
+                            R' F <span class="trig-sexy">(R U R' U')</span> F' U R
                         </p>
                     </div>
                 </article>
@@ -475,7 +498,7 @@
                     </div>
                 </article>
 
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-48.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">48 <em>Coude Droit</em></p>
@@ -528,7 +551,7 @@
 
             <h2 class="group-title">Forme en Y</h2>
             <div class="algo-grid" data-case-label="Y">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-29.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">29 <em>Spotted Chameleon D</em></p>
@@ -569,32 +592,9 @@
                 </article>
             </div>
 
-            <h2 class="group-title">Forme en Z</h2>
-            <div class="algo-grid" data-case-label="Z">
-                <article class="algo-card">
-                    <img src="images/algorithme/OLL-39.png" class="algo-img">
-                    <div class="algo-content">
-                        <p class="algo-name">39 <em>Fung D</em></p>
-                        <p class="algo-formula">
-                            L F' <span class="trig-sexy">(L' U' L U)</span> F U' L'
-                        </p>
-                    </div>
-                </article>
-
-<article class="algo-card">
-                    <img src="images/algorithme/OLL-40.png" class="algo-img">
-                    <div class="algo-content">
-                        <p class="algo-name">40 <em>Fung G</em></p>
-                        <p class="algo-formula">
-                            R' F <span class="trig-sexy">(R U R' U')</span> F' U R
-                        </p>
-                    </div>
-                </article>
-            </div>
-
             <h2 class="group-title">Forme en Éclair</h2>
             <div class="algo-grid" data-case-label="ϟ">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-7.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">7 <em>Éclair</em></p>
@@ -637,7 +637,7 @@
 
             <h2 class="group-title">Forme en point</h2>
             <div class="algo-grid" data-case-label="●">
-<article class="algo-card">
+                <article class="algo-card">
                     <img src="images/algorithme/OLL-1.png" class="algo-img">
                     <div class="algo-content">
                         <p class="algo-name">1 <em>Piste</em></p>
@@ -680,7 +680,7 @@
                 <article class="algo-card">
                     <img src="images/algorithme/OLL-17.png" class="algo-img">
                     <div class="algo-content">
-                        <p class="algo-name">17 <em>Slash</em></p>
+                        <p class="algo-name">17 <em>Hélice</em></p>
                         <p class="algo-formula">
                             <span class="trig-paren">(R U R' U)</span> <span class="trig-sledge">(R' F R F')</span> U2' <span class="trig-sledge">(R' F R F')</span>
                         </p>
