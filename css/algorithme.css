@@ -364,7 +364,7 @@ nav {
 }
 
 .algo-formula sup {
-    font-size: 0.7em;
+    font-size: 0.85em;
 }
 
 /* === TRIGGERS COLORÉS === */
@@ -833,6 +833,11 @@ nav {
 }
 
 /* === RESPONSIVE === */
+/* Écran large : 4 colonnes pour les OLL (PLL restent à 3) */
+@media (min-width: 901px) {
+    .algo-group[data-group="OLL"] { --algo-cols: 4; }
+}
+
 @media (max-width: 900px) {
     .algo-section { --algo-cols: 2; }
 }
@@ -889,7 +894,18 @@ nav {
 }
 
 @media (max-width: 600px) {
-    .algo-section { --algo-cols: 1; }
+    /* Petit écran : on garde 2 colonnes, espacements resserrés */
+    .algo-grid,
+    .algo-subgroups-row,
+    .algo-subgroup {
+        gap: 12px;
+    }
+
+    .algo-card {
+        min-width: 0;
+        gap: 10px;
+        padding: 12px 8px;
+    }
 }
 
 @media (max-width: 480px) {
